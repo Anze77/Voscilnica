@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vesele praznike, draga družina! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(circle at top, #24694b, transparent 55%),
+        linear-gradient(135deg, #061c17, #103d2b, #061c17);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(#ffffff 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .18;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 30px;
+    text-align: center;
+    border: 2px solid #d8b85d;
+    border-radius: 30px;
+    background: rgba(8, 35, 25, .92);
+    box-shadow:
+        0 0 50px rgba(0,0,0,.4),
+        0 0 25px rgba(232,207,133,.15);
+    animation: entrance 1.2s ease;
+}
+
+.top {
+    color: #e9d18c;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #f5d98b;
+    font-size: clamp(32px, 7vw, 48px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #b58b3d;
+}
+
+.subtitle {
+    color: #e8e2ce;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.tree {
+    font-size: 110px;
+    margin: 10px 0;
+    display: inline-block;
+    animation: treeMove 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255,215,100,.4));
+}
+
+.lights {
+    font-size: 25px;
+    letter-spacing: 9px;
+    margin-bottom: 20px;
+    animation: glow 1.5s infinite alternate;
+}
+
+.message {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #f5f0e2;
+    margin: 20px auto;
+}
+
+.gold {
+    color: #f5d98b;
+    font-weight: bold;
+}
+
+button {
+    border: 2px solid #f5d98b;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #f5d98b, #c99a43);
+    color: #173c2b;
+    padding: 16px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    font-family: inherit;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 25px #f5d98b;
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+.surprise {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #d8b85d;
+    border-radius: 18px;
+    background: rgba(255,255,255,.07);
+    color: #ffe4a0;
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.surprise.show {
+    display: block;
+    animation: appear .8s ease;
+}
+
+.footer {
+    color: #d7c89e;
+    font-size: 14px;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+/* Snežinke */
+
+.snowflake {
+    position: fixed;
+    top: -30px;
+    z-index: 1;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes treeMove {
+    0%, 100% {
+        transform: rotate(-3deg) scale(1);
+    }
+    50% {
+        transform: rotate(3deg) scale(1.05);
+    }
+}
+
+@keyframes glow {
+    from {
+        opacity: .6;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px gold;
+    }
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .card {
+        padding: 30px 18px;
+    }
+
+    .tree {
+        font-size: 85px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+
+    .lights {
+        font-size: 19px;
+        letter-spacing: 5px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 14px 20px;
+        max-width: 100%;
+    }
+
+    .surprise {
+        font-size: 18px;
+    }
+}
+
+/* Dostopnost */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .snowflake {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top">✦ PRAZNIČNA ČAROBNOST ✦</div>
+
+    <h1>Vesele praznike!</h1>
+
+    <div class="subtitle">
+        Za mojo najdražjo družino ❤️
+    </div>
+
+    <div class="lights">🔴 🟡 🟢 🔴 🟡 🟢</div>
+
+    <div class="tree" aria-hidden="true">🎄</div>
+
+    <div class="message">
+        Draga družina!<br><br>
+
+        Ob praznikih vam želim veliko
+        <span class="gold">sreče, zdravja, ljubezni</span>
+        in nepozabnih trenutkov.<br><br>
+
+        Naj bo naš dom vedno poln smeha,
+        topline, veselja in medsebojne podpore.<br><br>
+
+        Naj se nam uresničijo najlepše želje
+        in naj nas tudi v novem letu spremljajo
+        sreča, uspeh in veliko lepih dogodivščin.
+    </div>
+
+    <div class="lights">✨ ⭐ ✨ ⭐ ✨</div>
+
+    <button
+        id="giftButton"
+        type="button"
+        onclick="openGift()"
+        aria-expanded="false"
+        aria-controls="surprise">
+
+        🎁 Odpri svoje praznično darilo
+
+    </button>
+
+    <div
+        class="surprise"
+        id="surprise"
+        aria-live="polite"
+        aria-hidden="true">
+
+        ❤️ NAJVEČJE DARILO JE DRUŽINA! ❤️
+
+        <br><br>
+
+        Hvala, ker smo skupaj.
+
+        <br>
+
+        Rad/a vas imam!
+
+        <br><br>
+
+        🎄 Srečen božič in srečno novo leto! 🥂
+
+    </div>
+
+    <div class="footer">
+        Z ljubeznijo, za najlepše skupne trenutke. ❤️
+    </div>
+
+</main>
+
+<script>
+
+// Odpiranje in zapiranje prazničnega darila
+
+function openGift() {
+
+    const surprise = document.getElementById("surprise");
+    const button = document.getElementById("giftButton");
+
+    const isOpen = surprise.classList.toggle("show");
+
+    button.setAttribute("aria-expanded", isOpen);
+    surprise.setAttribute("aria-hidden", !isOpen);
+
+    button.textContent = isOpen
+        ? "🎁 Zapri praznično darilo"
+        : "🎁 Odpri svoje praznično darilo";
+
+    if (isOpen) {
+        setTimeout(() => {
+            surprise.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }, 100);
+    }
+}
+
+
+// Ustvarjanje snežink
+
+function createSnowflakes() {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const snowCount = window.innerWidth < 480 ? 30 : 65;
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < snowCount; i++) {
+
+        const snow = document.createElement("div");
+
+        snow.className = "snowflake";
+
+        snow.textContent = Math.random() > 0.5
+            ? "❄"
+            : "❅";
+
+        snow.style.left = Math.random() * 100 + "vw";
+
+        snow.style.fontSize =
+            (10 + Math.random() * 17) + "px";
+
+        snow.style.opacity =
+            0.3 + Math.random() * 0.7;
+
+        snow.style.animationDuration =
+            (5 + Math.random() * 10) + "s";
+
+        snow.style.animationDelay =
+            (-Math.random() * 12) + "s";
+
+        fragment.appendChild(snow);
+    }
+
+    document.body.appendChild(fragment);
+}
+
+createSnowflakes();
+
+</script>
+
+</body>
+</html>
